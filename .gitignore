@@ -1,5 +1,10 @@
-__pycache__/
 *.pyc
-.signoffs.json
-signoffs.json
+.env
+.env.*
 .pytest_cache/
+.signoffs.json
+.venv/
+__pycache__/
+dist/*.tmp
+node_modules/
+signoffs.json
