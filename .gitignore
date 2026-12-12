@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .signoffs.json
+signoffs.json
+.pytest_cache/

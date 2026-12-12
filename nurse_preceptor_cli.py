@@ -107,20 +107,32 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 def cmd_sign_off(args: argparse.Namespace) -> int:
     entries = load_entries(args.log)
-    for entry in entries:
-        if entry.id.startswith(args.id):
-            try:
-                entry.mark_signed_off(args.date)
-            except ValueError as exc:
-                print(f"Error: {exc}", file=sys.stderr)
-                return 1
-            save_entries(entries, args.log)
+    exact = [e for e in entries if e.id == args.id]
+    if len(exact) == 1:
+        matches = exact
+    else:
+        matches = [e for e in entries if e.id.startswith(args.id)]
+        if len(matches) > 1:
             print(
-                f"Signed off {entry.nurse_name} - {entry.skill} on {entry.date_signed_off}"
+                f"Error: id prefix {args.id} matches {len(matches)} entries. "
+                "Use a longer prefix or the full id.",
+                file=sys.stderr,
             )
-            return 0
-    print(f"Error: no entry found with id starting with {args.id}", file=sys.stderr)
-    return 1
+            return 1
+    if not matches:
+        print(f"Error: no entry found with id {args.id}", file=sys.stderr)
+        return 1
+    entry = matches[0]
+    try:
+        entry.mark_signed_off(args.date)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    save_entries(entries, args.log)
+    print(
+        f"Signed off {entry.nurse_name} - {entry.skill} on {entry.date_signed_off}"
+    )
+    return 0
 
 
 def cmd_export(args: argparse.Namespace) -> int:

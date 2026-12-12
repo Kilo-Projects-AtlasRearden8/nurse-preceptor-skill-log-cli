@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Optional
 
@@ -88,12 +88,12 @@ class SignOffEntry:
     @classmethod
     def from_dict(cls, data: dict) -> "SignOffEntry":
         return cls(
-            id=data["id"],
-            nurse_name=data["nurse_name"],
-            skill=data["skill"],
-            date_performed=data["date_performed"],
+            id=str(data.get("id", "")),
+            nurse_name=str(data.get("nurse_name", "")),
+            skill=str(data.get("skill", "")),
+            date_performed=str(data.get("date_performed", "")),
             signed_off=bool(data.get("signed_off", False)),
             date_signed_off=data.get("date_signed_off"),
-            preceptor_name=data.get("preceptor_name", ""),
-            notes=data.get("notes", ""),
+            preceptor_name=str(data.get("preceptor_name", "")),
+            notes=str(data.get("notes", "")),
         )

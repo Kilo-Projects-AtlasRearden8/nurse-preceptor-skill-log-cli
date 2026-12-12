@@ -89,6 +89,21 @@ class TestEntryCreation:
         assert restored.skill == original.skill
         assert restored.signed_off == original.signed_off
 
+    def test_from_dict_with_missing_keys_defaults(self):
+        restored = SignOffEntry.from_dict(
+            {
+                "id": "abc-123",
+                "nurse_name": "Jane Doe",
+                "skill": "IV start",
+                "date_performed": "2026-01-10",
+            }
+        )
+        assert restored.id == "abc-123"
+        assert restored.signed_off is False
+        assert restored.date_signed_off is None
+        assert restored.preceptor_name == ""
+        assert restored.notes == ""
+
 
 class TestSignOffMarking:
     def test_mark_signed_off(self):
@@ -153,6 +168,20 @@ class TestStorageRoundTrip:
         init_log(log_path)
         assert log_path.exists()
         assert load_entries(log_path) == []
+
+
+class TestStorageEdgeCases:
+    def test_corrupt_json_raises(self, tmp_path):
+        log_path = tmp_path / "bad.json"
+        log_path.write_text("not valid json", encoding="utf-8")
+        with pytest.raises(ValueError):
+            load_entries(log_path)
+
+    def test_non_list_json_raises(self, tmp_path):
+        log_path = tmp_path / "notlist.json"
+        log_path.write_text('{"key": "value"}', encoding="utf-8")
+        with pytest.raises(ValueError):
+            load_entries(log_path)
 
 
 class TestCsvExport:

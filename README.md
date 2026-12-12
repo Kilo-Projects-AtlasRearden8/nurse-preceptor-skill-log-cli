@@ -11,30 +11,34 @@ dependency. Your data stays in a JSON file on your machine.
 ## Why this exists
 
 New nurses completing orientation need dated competency sign-offs from a
-preceptor. Paper sign-off sheets get lost on the unit, which delays proof of
-competency and the nurse's ability to practice independently. This CLI keeps
-every sign-off dated, searchable, and exportable to CSV for manager review.
+preceptor. Today, many preceptors track these on paper sign-off sheets that get
+lost on the unit before orientation ends. When a sheet goes missing, neither
+the preceptor nor the nurse educator can prove a competency was met, which
+delays the new nurse's ability to practice independently.
+
+This CLI keeps every sign-off dated, searchable, and exportable to CSV for
+manager review — no more lost paper, no more hand-copied lists.
 
 ## Usage
 
-Run from this folder. Python 3.10+ is required; no external packages are needed.
+Run from this folder. Python 3 is required; no external packages are needed.
 
 ### 1. Initialize the log file
 
 ```bash
-python nurse_preceptor_cli.py init
+python3 nurse_preceptor_cli.py init
 ```
 
 This creates `signoffs.json` in the current folder. To use a different file:
 
 ```bash
-python nurse_preceptor_cli.py init --log /path/to/my-log.json
+python3 nurse_preceptor_cli.py init --log /path/to/my-log.json
 ```
 
 ### 2. Add a sign-off
 
 ```bash
-python nurse_preceptor_cli.py add --nurse "Jane Doe" --skill "IV start" --date 2026-01-10 --preceptor "Preceptor One" --notes "First supervised IV start"
+python3 nurse_preceptor_cli.py add --nurse "Jane Doe" --skill "IV start" --date 2026-01-10 --preceptor "Preceptor One" --notes "First supervised IV start"
 ```
 
 Valid skills: `IV start`, `medication pass`, `assessment`. Dates use `YYYY-MM-DD`.
@@ -42,13 +46,13 @@ Valid skills: `IV start`, `medication pass`, `assessment`. Dates use `YYYY-MM-DD
 ### 3. List sign-offs
 
 ```bash
-python nurse_preceptor_cli.py list
+python3 nurse_preceptor_cli.py list
 ```
 
 Filter by nurse:
 
 ```bash
-python nurse_preceptor_cli.py list --nurse "Jane Doe"
+python3 nurse_preceptor_cli.py list --nurse "Jane Doe"
 ```
 
 ### 4. Mark a sign-off as complete
@@ -56,19 +60,19 @@ python nurse_preceptor_cli.py list --nurse "Jane Doe"
 Find the entry id with `list`, then:
 
 ```bash
-python nurse_preceptor_cli.py sign-off --id <entry-id>
+python3 nurse_preceptor_cli.py sign-off --id <entry-id>
 ```
 
 Optionally supply the sign-off date:
 
 ```bash
-python nurse_preceptor_cli.py sign-off --id <entry-id> --date 2026-01-12
+python3 nurse_preceptor_cli.py sign-off --id <entry-id> --date 2026-01-12
 ```
 
 ### 5. Export to CSV
 
 ```bash
-python nurse_preceptor_cli.py export --csv signoffs-export.csv
+python3 nurse_preceptor_cli.py export --csv signoffs-export.csv
 ```
 
 ## Running tests
@@ -76,7 +80,7 @@ python nurse_preceptor_cli.py export --csv signoffs-export.csv
 Tests use pytest and run entirely offline:
 
 ```bash
-python -m pytest
+python3 -m pytest
 ```
 
 ## Project files
